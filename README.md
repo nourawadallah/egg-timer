@@ -1,7 +1,7 @@
 # Egg Timer: The Dad-Savour
 
 ## The Backstory
-I have a habit of putting eggs on to boil and then completely forgetting they exist. I’ve left them for so long that the water evaporated, the pan started smoking, and the eggs turned a mysterious shade of "charcoal black." 
+I have a habit of putting eggs on to boil and then completely forgetting they exist. I’ve left them for so long that the water evaporated, the pan started smoking, and the eggs turned a mysterious shade of charcoal black. 
 
 After several incidents of my dad going absolutely nuts over the potential house fire, I decided to build a solution that is impossible to ignore.
 
