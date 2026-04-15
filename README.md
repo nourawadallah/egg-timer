@@ -1,4 +1,4 @@
-# Egg Timer: The Dad-Savour
+# Egg Timer: The Dad-Saviour
 
 ## The Backstory
 I have a habit of putting eggs on to boil and then completely forgetting they exist. I’ve left them for so long that the water evaporated, the pan started smoking, and the eggs turned a mysterious shade of charcoal black. 
