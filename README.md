@@ -9,8 +9,8 @@ After several incidents of my dad going absolutely nuts over the potential house
 This is a minimalist, aesthetic timer designed to keep my eggs (and my dad’s sanity) intact.
 
 * **3 Presets:** Quick access for Soft, Medium, and Hard-boiled eggs.
-* **Progress Visualisation:** A circular progress ring so you can see exactly how much "pre-burnt" time you have left.
-* **Aggressive Alarms:** A looping sound that won't stop until you click "done", ensuring you actually get up and turn off the stove.
+* **Progress Visualisation:** A circular progress ring so I can see exactly how much "pre-burnt" time you have left.
+* **Aggressive Alarms:** A looping sound that won't stop until I click "done", ensuring I actually get up and turn off the stove.
 
 ## Try it yourself
 *Note: You'll need [Node.js](https://nodejs.org/) installed on your computer.*
