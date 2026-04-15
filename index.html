@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            font-family: 'Nunito', sans-serif;
+            text-align: center; 
+            background-color: #fff8d6;
+            background-image: radial-gradient(circle, #ffe97a 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            overflow: hidden;
+        }
+
+        #page-1, #page-2, #page-3, #page-4 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        #page-1.active, #page-2.active, #page-3.active, #page-4.active {
+            display: flex;
+            animation: popIn 0.3s ease forwards;
+        }
+
+        #page-1 {
+            gap: 20px;
+        }
+
+        .text-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Fredoka One', cursive;
+            font-size: 64px;
+            color: #5a3e00;
+            letter-spacing: 1px;
+        }
+
+        #page-1 h1 {
+            font-size: 46px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 20px;
+            color: #a07830;
+            font-weight: 700;
+        }
+
+        .splash-img {
+            width: 220px;
+            max-height: 180px;
+            object-fit: contain;
+            margin-bottom: -30px;
+            filter: drop-shadow(0px 5px 4px rgba(0,0,0,0.15));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .yellow-btn {
+            font-family: 'Fredoka One', cursive;
+            color: #5a3e00;
+            background-color: #ffe552;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0px 5px 0px #c9a000;
+            transition: all 0.15s;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+        }
+
+        .start-btn {
+            padding: 12px 52px;
+            font-size: 24px;
+            box-shadow: 0px 5px 0px #c9a000, 0 8px 20px rgba(255,200,0,0.3);
+            margin-top: 14px;
+        }
+
+        .back-btn {
+            padding: 8px 28px;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        .timer-control-btn {
+            padding: 10px 30px;
+            font-size: 20px;
+            margin: 8px;
+        }
+
+        .yellow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 7px 0px #c9a000;
+        }
+
+        .yellow-btn:active {
+            box-shadow: 0px 0px 0px #c9a000;
+            transform: translateY(5px);
+        }
+
+        #page-2 {
+            gap: 24px;
+        }
+
+        #page-2 h1 {
+            font-size: 32px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .image-button {
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            outline: none;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .image-button img {
+            width: 140px;
+            filter: drop-shadow(0px 5px 4px rgba(0,0,0,0.15));
+            transition: filter 0.2s;
+        }
+
+        .egg-label {
+            font-family: 'Fredoka One', cursive;
+            color: #5a3e00;
+            font-size: 18px;
+            margin: 10px 0 0 0;
+            letter-spacing: 0.5px;
+        }
+
+        .egg-subtext {
+            font-weight: 600;
+            color: #a07830;
+            font-size: 13px;
+            margin: 2px 0 0 0;
+        }
+
+        .image-button:hover {
+            transform: translateY(-12px) scale(1.05);
+        }
+
+        .image-button:hover img {
+            filter: drop-shadow(0px 10px 8px rgba(0,0,0,0.2));
+        }
+
+        #page-3 h1 {
+            font-size: 28px;
+        }
+
+        .timer-container {
+            position: relative;
+            width: 160px; 
+            height: 160px; 
+            margin: 15px;
+        }
+
+        .egg-display-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px; 
+            z-index: 1;
+        }
+
+        #timer-display {
+            font-family: 'Fredoka One', cursive;
+            font-size: 38px; 
+            color: #5a3e00;
+            margin: 5px 0;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg) scaleY(-1);
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform-origin: 50% 50%;
+            stroke: #ffe552;
+        }
+
+        #page-4 h1 { font-size: 32px; }
+        #page-4 .subtitle { font-size: 16px; }
+        #page-4 .start-btn { 
+            padding: 10px 40px; 
+            font-size: 18px; 
+            margin-top: 30px;
+        }
+
+        .shaking-egg {
+            width: 180px;
+            animation: shake 0.5s ease-in-out infinite;
+            filter: drop-shadow(0px 8px 6px rgba(0,0,0,0.1));
+        }
+
+        @keyframes shake {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="alarm-sound" loop>
+        <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+    </audio>
+
+    <div id="page-1" class="active" style="display: flex;">
+        <img src="start.png" class="splash-img" alt="Logo"> 
+        <div class="text-group">
+            <h1>Egg Timer</h1>
+            <p class="subtitle">the cutest way to cook your perfect egg</p>
+        </div>
+        <button class="yellow-btn start-btn" onclick="showPage(2)">let's cook!</button>
+    </div>
+
+    <div id="page-2">
+        <h1>what are you making today?</h1>
+        <div class="btn-group">
+            <button class="image-button" onclick="startTimer('soft boiled', 5, '5mins.png')">
+                <img src="5mins.png" alt="Soft">
+                <p class="egg-label">soft boiled</p>
+                <p class="egg-subtext">5 minutes</p> 
+            </button>
+            <button class="image-button" onclick="startTimer('medium boiled', 7, '7mins.png')">
+                <img src="7mins.png" alt="Medium">
+                <p class="egg-label">medium boiled</p>
+                <p class="egg-subtext">7 minutes</p> 
+            </button>
+            <button class="image-button" onclick="startTimer('hard boiled', 12, '10mins.png')">
+                <img src="10mins.png" alt="Hard">
+                <p class="egg-label">hard boiled</p>
+                <p class="egg-subtext">12 minutes</p>
+            </button>
+        </div>
+        <button class="yellow-btn back-btn" onclick="showPage(1)">back</button>
+    </div>
+
+    <div id="page-3">
+        <h1 id="timer-title">soft boiled</h1>
+        <div class="timer-container">
+            <img src="5mins.png" id="timer-img" class="egg-display-img">
+            <svg class="progress-ring" width="160" height="160">
+                <circle stroke="#d4c18d" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                <circle id="progress-bar" class="progress-ring__circle" stroke-width="8" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80" stroke-dasharray="439.82" stroke-dashoffset="0"/>
+            </svg>
+        </div>
+        <div id="timer-display">05:00</div>
+        <div class="controls">
+            <button id="main-timer-btn" class="yellow-btn timer-control-btn" onclick="toggleTimer()">start</button>
+            <button class="yellow-btn timer-control-btn" style="background-color: #ffbaba; box-shadow: 0px 5px 0px #c47b7b;" onclick="resetTimer()">reset</button>
+        </div>
+        <button class="yellow-btn back-btn" style="margin-top: 10px;" onclick="showPage(2)">back</button>
+    </div>
+
+    <div id="page-4">
+        <img src="5mins.png" id="finish-egg-img" class="shaking-egg">
+        <div class="text-group" style="margin-top: 20px;">
+            <h1>your egg is done!</h1>
+            <p class="subtitle">perfectly cooked and ready to eat</p>
+        </div>
+        <button class="yellow-btn start-btn" onclick="goHome()">done</button>
+    </div>
+
+    <script>
+        let timeLeft;
+        let totalTime;
+        let timerInterval;
+        let isRunning = false;
+        const alarm = document.getElementById('alarm-sound');
+
+        function showPage(num) {
+            if (num !== 3 && num !== 4) resetTimer();
+            
+            document.querySelectorAll('div[id^="page-"]').forEach(p => {
+                p.classList.remove('active');
+                p.style.display = 'none';
+            });
+            const next = document.getElementById(`page-${num}`);
+            next.style.display = 'flex';
+            void next.offsetWidth;
+            next.classList.add('active');
+        }
+
+        function startTimer(type, mins, src) {
+            document.getElementById('timer-title').innerText = type;
+            document.getElementById('timer-img').src = src;
+            document.getElementById('finish-egg-img').src = src;
+            totalTime = mins * 60;
+            timeLeft = totalTime;
+            updateDisplay();
+            showPage(3);
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('main-timer-btn');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = "resume";
+            } else {
+                timerInterval = setInterval(updateTimer, 1000);
+                btn.innerText = "pause";
+            }
+            isRunning = !isRunning;
+        }
+
+        function updateTimer() {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alarm.play(); 
+                showPage(4);
+                return;
+            }
+            timeLeft--;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+            const circle = document.getElementById('progress-bar');
+            const radius = 70; 
+            const circumference = radius * 2 * Math.PI;
+            const offset = circumference - (timeLeft / totalTime) * circumference;
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            alarm.pause();
+            alarm.currentTime = 0;
+            isRunning = false;
+            if (totalTime) timeLeft = totalTime;
+            const btn = document.getElementById('main-timer-btn');
+            if (btn) btn.innerText = "start";
+            updateDisplay();
+        }
+
+        function goHome() {
+            alarm.pause();
+            alarm.currentTime = 0;
+            showPage(1);
+        }
+    </script>
+</body>
+</html>
